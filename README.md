@@ -6,6 +6,9 @@ An AI powered Discord bot assistant for Helix Labs, built with Discord.js v14 an
 
 - AI-powered responses using Ollama backend
 - Slash commands for interaction
+- Message context menus for explanations
+- Prefix-based text commands
+- Interactive mention responses with embeds and buttons
 
 ## Setup
 
@@ -19,11 +22,14 @@ An AI powered Discord bot assistant for Helix Labs, built with Discord.js v14 an
 
 - `DISCORD_TOKEN`: Your Discord bot token
 - `OLLAMA_BASE_URL`: Ollama API base URL
+- `BOT_PREFIX`: Command prefix for text commands (default: -)
 
 ## Commands
 
 - `/ask <prompt>`: Ask the AI a question
 - Right-click a message → "Explain Message": Get AI explanation and context for the selected message
+- `-ping`: Test bot latency
+- `@Cranberry`: Get interactive help menu with buttons
 
 ## Development
 
