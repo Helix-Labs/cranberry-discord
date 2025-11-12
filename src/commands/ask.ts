@@ -11,11 +11,15 @@ export class AskCommand extends Command {
 
   public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
     const prompt = interaction.options.getString('prompt', true);
+    const user = interaction.user.tag;
+
+    console.log(`[Ask Command] User ${user} asked: "${prompt}"`);
 
     await interaction.deferReply();
 
     try {
       const response = await queryOllama(prompt);
+      console.log(`[Ask Command] Responded to ${user} with ${response.length} characters`);
 
       if (response.length > 2000) {
         // Discord message limit
@@ -24,8 +28,8 @@ export class AskCommand extends Command {
         await interaction.editReply(response);
       }
     } catch (error) {
+      console.error(`[Ask Command] Error for user ${user}:`, error);
       await interaction.editReply('Sorry, I encountered an error while processing your request.');
-      console.error(error);
     }
   }
 

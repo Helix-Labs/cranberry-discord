@@ -14,12 +14,16 @@ export class ContextCommand extends Command {
     if (interaction.commandType !== ApplicationCommandType.Message) return;
 
     const message = (interaction as any).targetMessage;
+    const user = interaction.user.tag;
     const prompt = `Please explain what this message means and provide more context: "${message.content}"`;
+
+    console.log(`[Context Command] User ${user} requested explanation for message: "${message.content.substring(0, 50)}${message.content.length > 50 ? '...' : ''}"`);
 
     await interaction.deferReply();
 
     try {
       const response = await queryOllama(prompt);
+      console.log(`[Context Command] Provided explanation to ${user} with ${response.length} characters`);
 
       if (response.length > 2000) {
         await interaction.editReply(response.substring(0, 1997) + '...');
@@ -27,8 +31,8 @@ export class ContextCommand extends Command {
         await interaction.editReply(response);
       }
     } catch (error) {
+      console.error(`[Context Command] Error for user ${user}:`, error);
       await interaction.editReply('Sorry, I encountered an error while processing your request.');
-      console.error(error);
     }
   }
 
