@@ -1,4 +1,4 @@
-import { SapphireClient } from '@sapphire/framework';
+import { SapphireClient, LogLevel } from '@sapphire/framework';
 import { GatewayIntentBits } from 'discord.js';
 import { config } from 'dotenv';
 
@@ -11,6 +11,9 @@ const client = new SapphireClient({
     GatewayIntentBits.MessageContent,
   ],
   loadMessageCommandListeners: true,
+  logger: {
+    level: LogLevel.Info,
+  },
 });
 
 client.login(process.env.DISCORD_TOKEN);
