@@ -23,6 +23,24 @@ client.login(process.env.DISCORD_TOKEN).catch((error) => {
   process.exit(1);
 });
 
+// Add ready event listener
+client.once('ready', async () => {
+  console.log(`Logged in as ${client.user?.tag}!`);
+  console.log(`Loaded ${client.stores.get('commands').size} commands`);
+  console.log(`Loaded ${client.stores.get('listeners').size} listeners`);
+
+  // Check registered application commands
+  try {
+    const commands = await client.application?.commands.fetch();
+    console.log(`Registered ${commands?.size || 0} application commands globally`);
+    commands?.forEach(cmd => {
+      console.log(`  - ${cmd.name}: ${cmd.description}`);
+    });
+  } catch (error) {
+    console.error('Failed to fetch application commands:', error);
+  }
+});
+
 // Handle process exit
 process.on('exit', (code) => {
   console.log(`Process exiting with code: ${code}`);
