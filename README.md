@@ -23,6 +23,7 @@ An AI powered Discord bot assistant for Helix Labs, built with Discord.js v14 an
 ## Commands
 
 - `/ask <prompt>`: Ask the AI a question
+- Right-click a message → "Explain Message": Get AI explanation and context for the selected message
 
 ## Development
 
