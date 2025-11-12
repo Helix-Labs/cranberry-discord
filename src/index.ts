@@ -26,7 +26,7 @@ client.login(CONFIG.DISCORD_TOKEN).catch((error) => {
 
 // Add ready event listener
 client.once('ready', async () => {
-  console.log(`✅ Ready event fired!`);
+  console.log(`Ready event triggered.`);
   console.log(`Logged in as ${client.user?.tag}!`);
   console.log(`Loaded ${client.stores.get('commands').size} Sapphire commands:`);
   
@@ -45,7 +45,7 @@ client.once('ready', async () => {
     const commands = await client.application?.commands.fetch();
     console.log(`\nRegistered ${commands?.size || 0} Discord application commands:`);
     commands?.forEach(cmd => {
-      console.log(`  - ${cmd.name}: ${cmd.description}`);
+      console.log(`  - ${cmd.name}: ${cmd.description || '(context menu)'}`);
       console.log(`    Integration Types: ${cmd.integrationTypes?.join(', ') || 'Not set'}`);
       console.log(`    Contexts: ${cmd.contexts?.join(', ') || 'Not set'}`);
     });
