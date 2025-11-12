@@ -1,5 +1,5 @@
 import { Command } from '@sapphire/framework';
-import { queryOllama } from '../utils/ollama';
+import { queryOllama } from '../../utils/ollama';
 
 export class AskCommand extends Command {
   public constructor(context: Command.Context, options: Command.Options) {
@@ -34,16 +34,21 @@ export class AskCommand extends Command {
   }
 
   public override registerApplicationCommands(registry: Command.Registry) {
-    registry.registerChatInputCommand((builder) =>
-      builder
-        .setName('ask')
-        .setDescription('Ask Cranberry AI a question')
-        .addStringOption((option) =>
-          option
-            .setName('prompt')
-            .setDescription('Your question or prompt')
-            .setRequired(true)
-        )
+    registry.registerChatInputCommand(
+      (builder) =>
+        builder
+          .setName('ask')
+          .setDescription('Ask me a question')
+          .addStringOption((option) =>
+            option
+              .setName('prompt')
+              .setDescription('Your question or prompt')
+              .setRequired(true)
+          ),
+      {
+        idHints: [],
+        registerCommandIfMissing: true,
+      }
     );
   }
 }

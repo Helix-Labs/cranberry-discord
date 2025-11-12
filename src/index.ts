@@ -1,8 +1,11 @@
-import { SapphireClient, LogLevel } from '@sapphire/framework';
+import { SapphireClient, LogLevel, ApplicationCommandRegistries, RegisterBehavior } from '@sapphire/framework';
 import { GatewayIntentBits } from 'discord.js';
 import { config } from 'dotenv';
 
 config();
+
+// Set the default behavior for all commands to always register
+ApplicationCommandRegistries.setDefaultBehaviorWhenNotIdentical(RegisterBehavior.BulkOverwrite);
 
 const client = new SapphireClient({
   intents: [
@@ -26,13 +29,22 @@ client.login(process.env.DISCORD_TOKEN).catch((error) => {
 // Add ready event listener
 client.once('ready', async () => {
   console.log(`Logged in as ${client.user?.tag}!`);
-  console.log(`Loaded ${client.stores.get('commands').size} commands`);
-  console.log(`Loaded ${client.stores.get('listeners').size} listeners`);
+  console.log(`Loaded ${client.stores.get('commands').size} Sapphire commands:`);
+  
+  // List all loaded Sapphire commands
+  client.stores.get('commands').forEach(cmd => {
+    console.log(`  - ${cmd.name}: ${cmd.description}`);
+  });
+  
+  console.log(`👂 Loaded ${client.stores.get('listeners').size} listeners`);
+
+  // Wait a moment for commands to register
+  await new Promise(resolve => setTimeout(resolve, 2000));
 
   // Check registered application commands
   try {
     const commands = await client.application?.commands.fetch();
-    console.log(`Registered ${commands?.size || 0} application commands globally`);
+    console.log(`\nRegistered ${commands?.size || 0} Discord application commands:`);
     commands?.forEach(cmd => {
       console.log(`  - ${cmd.name}: ${cmd.description}`);
     });

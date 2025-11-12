@@ -1,6 +1,6 @@
 import { Command } from '@sapphire/framework';
 import { ApplicationCommandType, ContextMenuCommandInteraction } from 'discord.js';
-import { queryOllama } from '../utils/ollama';
+import { queryOllama } from '../../utils/ollama';
 
 export class ContextCommand extends Command {
   public constructor(context: Command.Context, options: Command.Options) {
@@ -37,10 +37,15 @@ export class ContextCommand extends Command {
   }
 
   public override registerApplicationCommands(registry: Command.Registry) {
-    registry.registerContextMenuCommand((builder) =>
-      builder
-        .setName('Explain Message')
-        .setType(ApplicationCommandType.Message)
+    registry.registerContextMenuCommand(
+      (builder) =>
+        builder
+          .setName('Explain Message')
+          .setType(ApplicationCommandType.Message),
+      {
+        idHints: [],
+        registerCommandIfMissing: true,
+      }
     );
   }
 }
