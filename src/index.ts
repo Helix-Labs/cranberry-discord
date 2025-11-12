@@ -12,8 +12,24 @@ const client = new SapphireClient({
   ],
   loadMessageCommandListeners: true,
   logger: {
-    level: LogLevel.Info,
+    level: LogLevel.Debug,
   },
 });
 
-client.login(process.env.DISCORD_TOKEN);
+console.log('Sapphire client created, attempting to login...');
+
+client.login(process.env.DISCORD_TOKEN).catch((error) => {
+  console.error('Failed to login:', error);
+  process.exit(1);
+});
+
+// Handle process exit
+process.on('exit', (code) => {
+  console.log(`Process exiting with code: ${code}`);
+});
+
+process.on('SIGINT', () => {
+  console.log('Received SIGINT, shutting down gracefully...');
+  client.destroy();
+  process.exit(0);
+});
