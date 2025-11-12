@@ -1,10 +1,8 @@
 import { Listener } from '@sapphire/framework';
 import { Events, Message, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } from 'discord.js';
-import { config } from 'dotenv';
+import { CONFIG } from '../config';
 
-config();
-
-const PREFIX = process.env.BOT_PREFIX || '!';
+const PREFIX = CONFIG.BOT_PREFIX;
 
 export class MessageCreateListener extends Listener<typeof Events.MessageCreate> {
   public run(message: Message) {

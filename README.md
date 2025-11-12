@@ -18,12 +18,22 @@ An AI powered Discord bot assistant for Helix Labs, built with Discord.js v14 an
 4. Build the project: `npm run build`
 5. Start the bot: `npm start`
 
-## Environment Variables
+## Configuration
 
-- `DISCORD_TOKEN`: Your Discord bot token
+The bot uses a centralized configuration system in `src/config.ts`. Environment variables from `.env` are loaded into a typed configuration object for better type safety and organization.
+
+### Environment Variables
+
+- `DISCORD_TOKEN`: Your Discord bot token (required)
 - `OLLAMA_BASE_URL`: Ollama API base URL
 - `BOT_PREFIX`: Command prefix for text commands (default: -)
 - `OLLAMA_MODEL`: AI model to use (default: gemma3:1b)
+- `SYSTEM_PROMPT`: System prompt for the AI model (see config.ts for default)
+
+## Customizing the AI Behavior
+
+You can customize how the AI responds by modifying the `SYSTEM_PROMPT` in `src/config.ts` or by setting the `SYSTEM_PROMPT` environment variable in your `.env` file.
+
 
 ## Commands
 

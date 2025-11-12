@@ -41,6 +41,8 @@ export class ContextCommand extends Command {
       (builder) =>
         builder
           .setName('Explain Message')
+          .setIntegrationTypes(0,1)
+          .setContexts(0,1,2)
           .setType(ApplicationCommandType.Message),
       {
         idHints: [],

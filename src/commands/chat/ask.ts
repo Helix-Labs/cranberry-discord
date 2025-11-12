@@ -39,6 +39,8 @@ export class AskCommand extends Command {
         builder
           .setName('ask')
           .setDescription('Ask me a question')
+          .setIntegrationTypes(0,1)
+          .setContexts(0,1,2)
           .addStringOption((option) =>
             option
               .setName('prompt')
