@@ -1,5 +1,5 @@
 import { Command } from '@sapphire/framework';
-import { queryOllama } from '../../utils/ollama';
+import { queryAI } from '../../utils/ai';
 
 export class AskCommand extends Command {
   public constructor(context: Command.Context, options: Command.Options) {
@@ -18,7 +18,7 @@ export class AskCommand extends Command {
     await interaction.deferReply();
 
     try {
-      const response = await queryOllama(prompt);
+      const response = await queryAI(prompt);
       console.log(`[Ask Command] Responded to ${user} with ${response.length} characters`);
 
       if (response.length > 2000) {

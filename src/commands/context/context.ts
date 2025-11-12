@@ -1,6 +1,6 @@
 import { Command } from '@sapphire/framework';
 import { ApplicationCommandType, ContextMenuCommandInteraction } from 'discord.js';
-import { queryOllama } from '../../utils/ollama';
+import { queryAI } from '../../utils/ai';
 
 export class ContextCommand extends Command {
   public constructor(context: Command.Context, options: Command.Options) {
@@ -22,7 +22,7 @@ export class ContextCommand extends Command {
     await interaction.deferReply();
 
     try {
-      const response = await queryOllama(prompt);
+      const response = await queryAI(prompt);
       console.log(`[Context Command] Provided explanation to ${user} with ${response.length} characters`);
 
       if (response.length > 2000) {
