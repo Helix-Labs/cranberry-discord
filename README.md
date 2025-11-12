@@ -23,6 +23,7 @@ An AI powered Discord bot assistant for Helix Labs, built with Discord.js v14 an
 - `DISCORD_TOKEN`: Your Discord bot token
 - `OLLAMA_BASE_URL`: Ollama API base URL
 - `BOT_PREFIX`: Command prefix for text commands (default: -)
+- `OLLAMA_MODEL`: AI model to use (default: gemma3:1b)
 
 ## Commands
 

@@ -3,6 +3,7 @@ import { config } from 'dotenv';
 config();
 
 const OLLAMA_BASE_URL = process.env.OLLAMA_BASE_URL;
+const DEFAULT_MODEL = process.env.OLLAMA_MODEL || 'gemma3:1b';
 
 export interface OllamaResponse {
   model: string;
@@ -11,7 +12,7 @@ export interface OllamaResponse {
   done: boolean;
 }
 
-export async function queryOllama(prompt: string, model: string = 'gemma3:1b'): Promise<string> {
+export async function queryOllama(prompt: string, model: string = DEFAULT_MODEL): Promise<string> {
   console.log(`[Ollama] Querying model '${model}' with prompt: ${prompt.substring(0, 100)}${prompt.length > 100 ? '...' : ''}`);
   
   try {
